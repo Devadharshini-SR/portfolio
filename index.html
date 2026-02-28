@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devadharshini S R | Portfolio</title>
+    <style>
+        :root {
+            --neon: #00ffaa;
+            --bg: #0a0a0a;
+            --panel: #151515;
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); overflow: hidden; height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+        .grid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 255, 170, 0.05) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(0, 255, 170, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px; z-index: -1;
+        }
+
+        .main-terminal {
+            width: 90vw; max-width: 1000px; height: 80vh;
+            background: var(--panel); border: 2px solid #333;
+            display: grid; grid-template-columns: 280px 1fr;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5); position: relative;
+        }
+
+        .sidebar {
+            padding: 30px 25px; border-right: 1px solid #333;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            border: 2px solid var(--neon);
+            margin-bottom: 20px;
+            object-fit: cover;
+            background: #222; /* Placeholder color if image fails */
+        }
+
+        .profile-title h2 { color:var(--neon); font-size: 1.4rem; }
+        .profile-title p { font-size: 0.75rem; color: #888; margin-top: 5px; }
+
+        .contact-links { margin-top: 20px; }
+        .contact-links a { 
+            display: block; color: #fff; text-decoration: none; 
+            font-size: 0.8rem; margin-bottom: 12px; transition: 0.3s; 
+        }
+        .contact-links a:hover { color: var(--neon); padding-left: 5px; }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: transparent;
+            border: 1px solid var(--neon);
+            color: var(--neon);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+        .download-btn:hover { background: var(--neon); color: var(--bg); box-shadow: 0 0 15px var(--neon); }
+
+        .nav-menu button {
+            display: block; width: 100%; background: none; border: none;
+            color: #666; text-align: left; padding: 12px 0;
+            font-size: 0.9rem; font-weight: bold; cursor: pointer;
+            text-transform: uppercase; transition: 0.3s;
+        }
+        .nav-menu button.active { color: var(--neon); border-left: 3px solid var(--neon); padding-left: 15px; }
+
+        .content-area { padding: 50px; overflow-y: auto; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-size: 2rem; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .stat-card { background: #1a1a1a; padding: 20px; margin-bottom: 15px; border-radius: 8px; }
+        .stat-card h4 { color: var(--neon); margin-bottom: 5px; }
+
+        @media (max-width: 768px) {
+            body { overflow-y: auto; height: auto; padding: 20px 0; }
+            .main-terminal { grid-template-columns: 1fr; height: auto; }
+            .sidebar { border-right: none; border-bottom: 1px solid #333; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <main class="main-terminal">
+        <aside class="sidebar">
+            <div class="profile-header">
+                <img src="image.jpg" alt="Profile" class="profile-img">
+                
+                <div class="profile-title">
+                    <h2>Devadharshini SR</h2>
+                    <p>Computer Science Engineering</p>
+                    <div class="contact-links">
+                        <a href="mailto:sasiraji2009@gmail.com">📩 Email</a>
+                        <a href="https://linkedin.com/in/devadharshini-s-r-263356292" target="_blank">🔗 LinkedIn</a>
+                        <a href="https://github.com/Devadharshini-SR" target="_blank">🐙 GitHub</a>
+                        
+                        <a href="resume.pdf" download class="download-btn">Download Resume</a>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="active" onclick="showTab('summary')">About</button>
+                <button onclick="showTab('skills')">Skills</button>
+                <button onclick="showTab('projects')">Projects</button>
+                <button onclick="showTab('edu')">Education</button>
+            </nav>
+        </aside>
+
+        <section class="content-area">
+            <div id="summary" class="tab-content active">
+                <h2>Summary</h2>
+                <p style="color: #bbb; line-height: 1.8;">
+                    Motivated and detail-oriented professional pursuing Computer Science and Engineering with a strong foundation in programming, data analysis, and problem-solving.
+                </p>
+                <div class="stat-card" style="margin-top: 20px;">
+                    <h4>Current Focus</h4>
+                    <p>Data Structures, Algorithms, and Cloud Systems.</p>
+                </div>
+            </div>
+
+            <div id="skills" class="tab-content">
+                <h2>Expertise</h2>
+                <div class="stat-card">
+                    <h4>Languages</h4>
+               <p>Python, Java </p>
+                </div>
+                <div class="stat-card">
+                    <h4>Frontend</h4>
+               <p>HTML, CSS, JavaScript </p>
+                </div>
+                <div class="stat-card">
+                    <h4>Tools</h4>
+                 <p>GitHub, VS Code, Figma </p>
+                </div>
+            </div>
+
+            <div id="projects" class="tab-content">
+                <h2>Projects</h2>
+                <div class="stat-card">
+                  <h4>Library Management System </h4>
+                <p>Designed and developed a system using HTML, CSS, and JavaScript that allows users to search and manage resources easily.</p>
+                </div>
+            </div>
+
+            <div id="edu" class="tab-content">
+                <h2>Education</h2>
+                <div class="stat-card">
+                    <h4>B.E. CSE | CGPA: 7.9 </h4>
+                <p>KS Rangasamy College of Technology </p>
+                </div>
+                <div class="stat-card">
+                    <h4>HSC | 85%</h4>
+                   <p>St Mary's Girls Higher Secondary School </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-menu button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
